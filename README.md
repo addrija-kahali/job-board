@@ -45,7 +45,7 @@ student a private list tied to their account.
 
 I used OpenAI Codex to assist with implementing the JSON persistence and automated tests.
 
-I implemented the saved jobs API and Frontend Interactions.
+I implemented the saved jobs API and Frontend Interactions but used OpenAI for help when I got stuck in some parts.
 
 I reviewed the generated implementation against the assignment
 requirements, refined code formatting, and verified that the
