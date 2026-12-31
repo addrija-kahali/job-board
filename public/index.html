@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Job board · Internships</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f5f7fb;
+            color: #152441;
+            font: 15px/1.5 system-ui, sans-serif;
+        }
+
+        .wrap,
+        main {
+            width: min(1120px, 92%);
+            margin: auto;
+        }
+
+        header {
+            background: #132343;
+            color: white;
+            padding: 22px 0 38px;
+        }
+
+        nav,
+        h2,
+        li,
+        button,
+        a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav {
+            font-size: 21px;
+            font-weight: 750;
+            letter-spacing: -0.6px;
+        }
+
+        nav b {
+            background: #85efd0;
+            color: #132343;
+            border-radius: 10px;
+            width: 34px;
+            text-align: center;
+        }
+
+        a {
+            margin-left: auto;
+            font-size: 14px;
+            font-weight: 600;
+            color: #aff6e1;
+            letter-spacing: 0;
+            text-decoration: none;
+        }
+
+        h1 {
+            font-size: clamp(28px, 4vw, 42px);
+            letter-spacing: -1.5px;
+            margin: 34px 0 17px;
+            line-height: 1.2;
+        }
+
+        input {
+            font: inherit;
+            width: 100%;
+            border: 0;
+            border-radius: 12px;
+            padding: 17px 20px 17px 50px;
+        }
+
+        label {
+            position: relative;
+            display: block;
+            max-width: 700px;
+        }
+
+        label svg {
+            position: absolute;
+            top: 18px;
+            left: 17px;
+            color: #54647a;
+        }
+
+        main {
+            display: grid;
+            grid-template-columns: 1.85fr 1fr;
+            gap: 28px;
+            padding: 32px 0;
+        }
+
+        h2 {
+            font-size: 21px;
+            margin: 0 0 18px;
+            letter-spacing: -0.5px;
+        }
+
+        small {
+            background: #e3eaf5;
+            color: #415575;
+            padding: 2px 10px;
+            border-radius: 18px;
+            font-size: 13px;
+        }
+
+        ul {
+            padding: 0;
+            margin: 0;
+            color: #52637b;
+        }
+
+        li,
+        aside {
+            background: white;
+            border: 1px solid #dfe5ef;
+            border-radius: 16px;
+            box-shadow: 0 3px 7px #10244505;
+        }
+
+        li {
+            padding: 21px;
+            gap: 16px;
+            margin-bottom: 14px;
+        }
+
+        strong {
+            font-size: 18px;
+            color: #152441;
+            letter-spacing: -0.35px;
+        }
+
+        span {
+            display: block;
+            font-size: 14px;
+        }
+
+        span + span {
+            margin-top: 7px;
+            font-weight: 550;
+            color: #354965;
+        }
+
+        i {
+            flex: none;
+            width: 48px;
+            line-height: 48px;
+            border-radius: 13px;
+            background: #e5e2ff;
+            color: #5346ad;
+            font: 700 16px/48px system-ui;
+            text-align: center;
+        }
+
+        li:nth-child(3n+2) i {
+            background: #ffebd9;
+            color: #a44910;
+        }
+
+        li:nth-child(3n) i {
+            background: #cdf4ee;
+            color: #006659;
+        }
+
+        button {
+            font: 600 14px system-ui;
+            margin-left: auto;
+            background: #244fc5;
+            color: white;
+            padding: 12px 16px;
+            border: 0;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #173b9c;
+        }
+
+        button:disabled {
+            color: #056450;
+            background: #d6f7ec;
+            cursor: default;
+        }
+
+        aside {
+            padding: 22px;
+            align-self: start;
+            scroll-margin: 16px;
+        }
+
+        aside h2 {
+            border-bottom: 1px solid #e5eaf2;
+            padding-bottom: 16px;
+        }
+
+        aside li {
+            display: block;
+            padding: 0 0 16px;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+            border-bottom: 1px solid #e5eaf2;
+        }
+
+        aside button {
+            margin: 10px 0 0;
+            background: #fff0ef;
+            color: #ac3434;
+            padding: 9px 13px;
+        }
+
+        aside button:hover {
+            background: #ffdfdf;
+        }
+
+        #saved:empty + div {
+            display: block;
+        }
+
+        #empty {
+            display: none;
+            text-align: center;
+            color: #56657a;
+            padding: 22px 8px;
+        }
+
+        #empty svg {
+            display: block;
+            margin: 0 auto 12px;
+            color: #2654c7;
+            background: #edf2ff;
+            border-radius: 50%;
+            padding: 15px;
+        }
+
+        #empty p {
+            margin: 6px auto;
+            max-width: 230px;
+        }
+
+        #error {
+            color: #a12525;
+            margin: 0;
+            background: #ffe8e8;
+            text-align: center;
+        }
+
+        @media (max-width: 850px) {
+            main {
+                grid-template-columns: 1fr;
+                padding-top: 22px;
+                gap: 12px;
+            }
+
+            li {
+                padding: 14px;
+                gap: 10px;
+            }
+
+            strong {
+                font-size: 16px;
+            }
+
+            button {
+                padding: 12px;
+            }
+
+            i {
+                display: none;
+            }
+
+            nav {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <svg style="display: none">
+        <symbol
+            id="bookmark"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+        >
+            <path d="M5 4q0-2 2-2h10q2 0 2 2v18l-7-5-7 5z" />
+        </symbol>
+    </svg>
+
+    <header>
+        <div class="wrap">
+            <nav>
+                <b>↗</b>
+                Job board
+
+                <a href="#shortlist">
+                    <svg width="17" height="18">
+                        <use href="#bookmark" />
+                    </svg>
+
+                    Saved jobs
+                    <output id="total">0</output>
+                </a>
+            </nav>
+
+            <h1>Find your next internship</h1>
+
+            <label>
+                <svg
+                    width="21"
+                    height="21"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                >
+                    <circle cx="9" cy="9" r="7" />
+                    <path d="m14 14 6 6" />
+                </svg>
+
+                <input
+                    id="search"
+                    type="search"
+                    placeholder="Search by role, company or location"
+                    aria-label="Search jobs"
+                >
+            </label>
+        </div>
+    </header>
+
+    <p id="error" role="alert"></p>
+
+    <main>
+        <section>
+            <h2>
+                All internships
+                <small id="count"></small>
+            </h2>
+
+            <ul id="jobs"></ul>
+        </section>
+
+        <aside id="shortlist" aria-live="polite">
+            <h2>
+                Saved jobs
+                <small id="number">0</small>
+            </h2>
+
+            <ul id="saved"></ul>
+
+            <div id="empty">
+                <svg width="58" height="58">
+                    <use href="#bookmark" />
+                </svg>
+
+                <strong>No saved jobs yet</strong>
+
+                <p>
+                    Choose Save on any internship to keep it here for later.
+                </p>
+            </div>
+        </aside>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+</body>
+</html>
